@@ -1,6 +1,6 @@
 # Gestão do Processo - Projeto Gaia
 
-Este documento descreve o fluxo de trabalho adotado pela equipe **Ctrl+Alt+Del** para o desenvolvimento do Projeto Gaia. Nosso processo visa garantir agilidade, qualidade e transparência, desde a concepção de uma ideia até a entrega do valor em produção.
+Este documento descreve o fluxo de trabalho adotado pela equipe **Ctrl Alt Del** para o desenvolvimento do Projeto Gaia. Nosso processo visa garantir agilidade, qualidade e transparência, desde a concepção de uma ideia até a entrega do valor em produção.
 
 ## Nosso Fluxo de Trabalho
 
