@@ -1,6 +1,6 @@
 # Entregáveis do Projeto Gaia (Ata de Requisitos)
 
-Este documento detalha os entregáveis funcionais e não funcionais do Projeto Gaia. [cite_start]Ele é a nossa "fonte da verdade" para o que deve ser construído, com base na Ata de Requisitos formalmente acordada entre o Cliente (Diogo Branquinho) e a equipe de desenvolvimento (Ctrl Alt Del) em 23/09/2025[cite: 57, 58, 60, 61, 66, 67, 69].
+Este documento detalha os entregáveis funcionais e não funcionais do Projeto Gaia. Ele é a nossa "fonte da verdade" para o que deve ser construído, com base na Ata de Requisitos formalmente acordada entre o Cliente (Diogo Branquinho) e a equipe de desenvolvimento (Ctrl Alt Del).
 
 Organizamos os entregáveis por áreas do projeto para facilitar a consulta.
 
