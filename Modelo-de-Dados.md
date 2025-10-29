@@ -4,7 +4,7 @@ Este documento detalha o esquema do banco de dados relacional (PostgreSQL) utili
 
 ## Diagrama (DER)
 
-<img width="1498" height="792" alt="image" src="https://github.com/user-attachments/assets/051f74f9-9805-480a-982b-b8d499224c59" />
+<img width="1498" height="500" alt="image" src="https://github.com/user-attachments/assets/051f74f9-9805-480a-982b-b8d499224c59" />
 
 ---
 
