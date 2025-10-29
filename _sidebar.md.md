@@ -1,4 +1,3 @@
-### 🏠 Entregável Geral
 * [[Home | Gestão do Conhecimento]]
 
 ### 📦 Produto
