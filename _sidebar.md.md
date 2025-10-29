@@ -1,5 +1,5 @@
 ### 🏠 HOME
-* [[Home | Gestão do Conhecimento]]
+* [[Home]]
 
 ### 📦 Produto
 * [[Arquitetura do Sistema]]
