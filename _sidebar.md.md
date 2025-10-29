@@ -2,7 +2,9 @@
 * [[Home]]
 
 ### 📦 Produto
+* [[Entregaveis gerais]]
 * [[Arquitetura do Sistema]]
+* [[Modelo de Dados]]
 
 ### 📋 Processo
 * [[Gestão do Processo]]
