@@ -1,6 +1,6 @@
 # 🌍 Bem-vindo ao Projeto Gaia
 
-Este é o Wiki oficial do **Projeto Gaia**, uma solução completa de monitoramento meteorológico desenvolvida pela equipe **Ctrl+Alt+Del** para a **Tecsus**.
+Este é o Wiki oficial do **Projeto Gaia**, uma solução completa de monitoramento meteorológico desenvolvida pela equipe **Ctrl Alt Del** para a **Tecsus**.
 
 Nosso objetivo é duplo:
 1.  **Tecnológico:** Criar um sistema IoT de baixo custo para coleta e análise de dados ambientais.
