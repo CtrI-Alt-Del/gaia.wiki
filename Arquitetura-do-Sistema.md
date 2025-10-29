@@ -1,5 +1,3 @@
-# Arquitetura do Sistema
-
 ## Introdução
 
 O sistema é uma solução IoT (Internet das Coisas) ou de monitoramento, onde dados são coletados de estações remotas, transmitidos via protocolo MQTT, persistidos em bancos de dados e acessados por uma aplicação web. Os componentes principais incluem um broker de mensagens, receptores de dados, bancos de dados (Mongo e PostgreSQL) e um servidor principal que intermedia o acesso à web.
