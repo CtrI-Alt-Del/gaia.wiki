@@ -1,5 +1,5 @@
-### 🏠 HOME
-* [[Home]]
+### 🏠 Página Inicial
+* [[Página Inicial]]
 
 ### 📦 Produto
 * [[Entregaveis gerais]]
