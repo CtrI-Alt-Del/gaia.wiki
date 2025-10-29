@@ -6,7 +6,7 @@ Este documento descreve o fluxo de trabalho adotado pela equipe **Ctrl+Alt+Del**
 
 O nosso processo pode ser dividido em quatro grandes etapas sequenciais, conforme ilustrado no diagrama abaixo:
 
-<img width="5055" height="2911" alt="image" src="https://github.com/user-attachments/assets/7c8d1f86-996e-4c05-8799-f5d6720d87d9" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/7c8d1f86-996e-4c05-8799-f5d6720d87d9" />
 
 ---
 
