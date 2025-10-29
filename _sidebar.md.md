@@ -7,7 +7,7 @@
 ### 📋 Processo
 * [[Gestão do Processo]]
 * [[Padrão de commit]]
-* [[DoD e DoR]] 
+* [[DoD & DoR]] 
 * [[Automação da Gestão (Jira)]]
 
 ### 🚀 DevOps
