@@ -14,8 +14,8 @@
 * [[Automação da Gestão (Jira)]]
 
 ### 🚀 DevOps
+* [[Fluxo da Rastreabilidade de Requisitos]]
 * [[Estratégia de Branches]]
 * [[Automação de CI/CD]]
 * [[Testes Unitários]]
 * [[Infraestrutura e Deploy Automático]]
-* [[Fluxo da Rastreabilidade de Requisitos]]
