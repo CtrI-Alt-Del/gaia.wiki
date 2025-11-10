@@ -1,5 +1,3 @@
-# Ata de Requisitos Projeto Gaia
-
 # Requisitos Funcionais
 
 ## RF1: Documentação da aplicação
