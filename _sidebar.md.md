@@ -3,12 +3,12 @@
 
 ### 📦 Produto
 * [[Entregaveis gerais]]
+* [[Ata de Requisitos]]
 * [[Arquitetura do Sistema]]
 * [[Modelo de Dados]]
 
 ### 📋 Processo
 * [[Gestão do Processo]]
-* [[Ata de Requisitos]]
 * [[Padrão de commit]]
 * [[DoD & DoR]] 
 * [[Automação da Gestão (Jira)]]
