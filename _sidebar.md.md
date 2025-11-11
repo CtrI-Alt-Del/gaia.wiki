@@ -18,4 +18,5 @@
 * [[Estratégia de Branches]]
 * [[Automação de CI/CD]]
 * [[Testes Unitários]]
+* [[Testes de Integração]]
 * [[Infraestrutura e Deploy Automático]]
