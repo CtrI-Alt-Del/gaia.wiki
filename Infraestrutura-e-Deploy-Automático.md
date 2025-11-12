@@ -35,101 +35,32 @@ O sistema deve conter um ambiente de homologação, denominado como `staging`, f
 
 ## Implementação da infraestrutura
 
-Componentes Principais
+A arquitetura começa com **Infra as Code**: o Terraform versiona e aplica toda a infraestrutura e mantém o estado remoto em um bucket **S3**, com **DynamoDB** fazendo o lock de state para evitar corridas. Isso dá rastreabilidade, rollback e colaboração segura entre ambientes.
 
-### 1. Provedor, Estado e Workspaces
+Dentro da **VPC**, você segmenta a rede em duas zonas: a **sub-rede pública (10.0.1.0/24)**, voltada para tráfego de/para a internet, e a **sub-rede privada (10.0.2.0/24)**, isolada e usada para dados sensíveis. O **Internet Gateway** dá saída pública às instâncias/tarefas em sub-rede pública; não há NAT gateway no desenho, então apenas workloads na pública têm egress direto para a internet.
 
-* Uso do **provider AWS (~> 6)**.
-* **Estado remoto no S3** com **lock no DynamoDB**, evitando conflitos entre usuários.
-* **Workspaces por ambiente** (ex.: dev, staging, prod) para isolar estados.
+Os apps rodam no **ECS**. Na sub-rede pública, ficam os serviços **Gaia Panel** (frontend) e **Gaia Server** (backend), expostos ao mundo por um **Application Load Balancer** que recebe o tráfego dos usuários e encaminha para as tarefas certas por regras de listener/path. As imagens desses serviços vêm do **ECR** (um repositório por app), e a linha tracejada indica esse fluxo de pull na hora de subir as tasks.
 
----
+Na sub-rede privada, você concentra os dados: **RDS PostgreSQL** para persistência relacional e **ElastiCache (Redis)** para cache/filas rápidas. O **Gaia Server** acessa esses serviços por rotas internas, sem exposição pública, reduzindo superfície de ataque. O **Gaia Collector** também roda como serviço ECS (no desenho, alocado no domínio privado), fazendo ingestão/integração; ele conversa com provedores externos como **HiveMQ** (MQTT) e **MongoDB Atlas**, o que exige egress controlado (quando o Collector estiver em privada, você precisará de NAT; se mantido em pública, o IGW já resolve).
 
-### 2. Rede Base (VPC)
+A segurança e o segredo de configuração ficam centralizados: **IAM** define papéis e políticas mínimos necessários por tarefa (least privilege), enquanto o **Secrets Manager** armazena credenciais (DB, tokens de serviços externos) que são injetadas nas tasks em runtime. Assim, variáveis sensíveis não ficam em imagem nem em código.
 
-* VPC `/16` com:
+Por fim, todo o ciclo fecha: você **planeja** no Terraform, **aplica** mudanças versionadas, sobe novas imagens no **ECR**, o **ECS** agenda tasks nas sub-redes corretas, o **ALB** recebe tráfego de usuários e distribui para Panel/Server, que por sua vez acessam **RDS/Redis** internamente. O **Collector** integra fontes externas (HiveMQ/Atlas). É uma topologia clássica de três camadas com fronteira clara entre “edge” (ALB + serviços públicos) e “dados” (privado), privilegiando isolamento de rede, segredos gerenciados e deploy reproduzível.
 
-  * **2 sub-redes públicas** (ALB e, hoje, ECS).
-  * **2 sub-redes privadas** (RDS, ElastiCache).
-* **Internet Gateway** ligado às sub-redes públicas.
-* **Tabelas de rota** configuradas conforme público/privado.
+
+### Diagrama da infraestrutura
+
+<img width="1449" height="779" alt="image" src="https://github.com/user-attachments/assets/5d2b273e-a71e-463e-a100-dadeae840967" />
 
 ---
 
-### 3. Segurança
+## Gargalos
 
-* **Security Groups segmentados por função**:
+<img width="1557" height="912" alt="image" src="https://github.com/user-attachments/assets/53957ba4-e5cf-4432-83df-5e16a2e375af" />
 
-  * ALB: HTTP :80 aberto para a internet.
-  * Panel/Server: só recebem tráfego do SG do ALB.
-  * PostgreSQL/Redis: só aceitam conexões do SG do Server.
-  * Collector: SG apenas de saída.
-* **Secrets Manager** para segredos de cada serviço.
-* **IAM** com políticas mínimas necessárias por tarefa.
+Foi executado um teste de carga de 15 minutos, com aumento gradual até 320 usuários virtuais, que gerou 43.767 requisições (~48,8 req/s), ~0,51% de falhas (225 erros) e 2 thresholds violados. As requisições foram leves em payload e os checks falhos coincidiram com as falhas de requisição. Ao correlacionar com as métricas do ambiente, verificou-se que o gargalo principal foi o alto uso de CPU no serviço, elevando a latência e contribuindo para os erros no topo da rampa.
 
----
-
-### 4. Balanceamento e Aplicações
-
-* **Application Load Balancer público**:
-
-  * Rota padrão → frontend **Panel**.
-  * Path `/server/*` → backend **Server**.
-* Serviços **Panel, Server e Collector** no **ECS Fargate**, cada um com:
-
-  * Task definition própria.
-  * Imagem no **ECR**.
-  * **CloudWatch Log Group** dedicado.
-* **Collector** sem ALB, comunicando-se com o Server via **Cloud Map (namespace privado)**.
-
----
-
-### 5. Armazenamento de Dados
-
-* **RDS PostgreSQL**:
-
-  * Sub-redes privadas.
-  * Classe configurável, ~20 GiB, single-AZ por padrão.
-  * Senha gerada via Terraform e armazenada no **Secrets Manager**.
-* **ElastiCache Redis**:
-
-  * Cluster de 1 nó em sub-redes privadas.
-  * Criptografia em trânsito/repouso configurável por ambiente.
-
----
-
-### 6. Contêiner Registry e Deploy
-
-* **3 repositórios ECR**: Panel, Server, Collector, com **scan automático**.
-* **GitHub Actions + OIDC**:
-
-  * Pipelines assumem **roles específicas na AWS**.
-  * Permissões restritas a ECR/ECS/IAM necessárias.
-  * Sem uso de chaves de acesso estáticas.
-
----
-
-### 7. Capacidade (EC2 + Fargate)
-
-* **Launch Template ECS-optimized** + **Auto Scaling Group** em sub-redes públicas.
-* Suporte a **Capacity Provider EC2**.
-* Estratégia padrão do cluster ainda aponta para EC2, mas serviços atuais usam **launch type Fargate fixo**.
-
----
-
-### 8. Observabilidade e Operações
-
-* **CloudWatch Logs** para logs de contêineres.
-* **IAM Role** das tasks habilita **ECS Exec via SSM**, permitindo troubleshooting seguro.
-
----
-
-### 9. Custos e Alertas
-
-* **SNS Topic** para notificações financeiras.
-* **AWS Budget** mensal (US$ 100) dispara alerta ao atingir 100% do gasto real ou previsto.
-* Mesmo tópico pode ser reutilizado para outros alertas futuros.
-
+Com base nisso, sugere-se que ao chegar perto deste momento trocar a instância EC2 de t3.medium para t4g.large. Embora ambos tenham 2 vCPUs (ou 2048 CPU units, o que mantém a mesma capacidade de agendamento), o t4g.large oferece 8 GiB de RAM contra 4 GiB do t3.medium. Como seus 8 containers consumiriam cerca de 4 GiB sozinhos, no t3.medium você ficaria sem folga para o SO e para o agente do ECS, aumentando risco de OOM e instabilidade; no t4g.large sobra memória de verdade e o cluster “respira”. Além disso, os Graviton (ARM) costumam entregar melhor relação preço/desempenho e eficiência energética, o que tende a reduzir o custo por RPS e tornar o comportamento sob burst/unlimited mais previsível.
 
 ## Etapas da pipeline de deploy automático du uma aplicação
 
