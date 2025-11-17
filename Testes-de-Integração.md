@@ -22,7 +22,7 @@ Testes de vários casos de usos.
 
 ### 4. Processo e Responsabilidade
 
-1.  **Quem?** Serão designados dois integrantes da equipe baseado em disponibilidade e conhecimento para criar os testes.
+1.  **Quem?** Será designado um integrante da equipe para priorizar o teste de integração.
 2.  **Quando?** Os testes devem ser submetidos a partir da segunda metade da sprint.
 3.  **CI/CD Falhou?** O autor do PR deve corrigir o teste ou a implementação antes do merge.
 4.  **Refatoração?** O desenvolvedor que altera o comportamento é responsável por atualizar os testes correspondentes.
@@ -54,7 +54,7 @@ Testes de vários casos de usos.
 
 ### 4. Processo e Responsabilidade
 
-1.  **Quem?** Serão designados dois integrantes da equipe baseado em disponibilidade e conhecimento para criar os testes.
+1.  **Quem?** Serão designados um integrante da equipe para priorizar o teste de integração.
 2.  **Quando?** Os testes devem ser submetidos a partir da segunda metade da sprint.
 3.  **CI/CD Falhou?** O autor do PR deve corrigir o teste ou a implementação antes do merge.
 4.  **Refatoração?** O desenvolvedor que altera o comportamento é responsável por atualizar os testes correspondentes.
