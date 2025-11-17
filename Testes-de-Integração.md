@@ -39,6 +39,11 @@ Testes de interação de vários casos de usos.
 1.  Várias **Model (`.model.ts`):**.
 2.  Várias **View (`.view.tsx`):**.
 
+-   **O que testar:** É testado a interação entra as unidades.
+-   **Cobertura Essencial:**
+    1.  Interação correta entre os models e entre as views.
+    2.  Cada fluxo de exceção ou erro (ex: validação falha, permissão negada, recurso não encontrado).
+
 ### 2. A Regra de Dependências.
 
 1.  **Ao testar o Model:**
