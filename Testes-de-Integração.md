@@ -24,7 +24,7 @@ Testes de interação de vários casos de usos.
 ### 4. Processo e Responsabilidade
 
 1.  **Quem?** Será designado um integrante da equipe para priorizar o teste de integração.
-2.  **Quando?** Até a data limite designada na respectiva tarefa.
+2.  **Quando?** Quando as outras tarefas na User Story relacionada estiverem concluída.
 3.  **CI/CD Falhou?** O autor do PR deve corrigir o teste ou a implementação antes do merge.
 4.  **Refatoração?** Após alteração no comportamento deve ser avisado o tester responsável para fazer a alteração nos testes.
 5.  **Quebra Massiva (>10 testes)?** Ao alterar algo central:
@@ -61,7 +61,7 @@ Testes de interação de vários casos de usos.
 ### 4. Processo e Responsabilidade
 
 1.  **Quem?** Serão designados um integrante da equipe para priorizar o teste de integração.
-2.  **Quando?** Até a data limite designada na respectiva tarefa.
+2.  **Quando?** Quando as outras tarefas na User Story relacionada estiverem concluída.
 3.  **CI/CD Falhou?** O autor do PR deve corrigir o teste ou a implementação antes do merge.
 4.  **Refatoração?** Após alteração no comportamento deve ser avisado o tester responsável para fazer a alteração nos testes.
 5.  **Quebra Massiva (>10 testes)?** Ao alterar algo central:
@@ -92,7 +92,7 @@ Testes dos módulos de processamento e recebimento de dados.
 ### 4. Processo e Responsabilidade
 
 1.  **Quem?** Será designado um integrante da equipe para priorizar o teste de integração.
-2.  **Quando?** Até a data limite designada na respectiva tarefa.
+2.  **Quando?** Quando as outras tarefas na User Story relacionada estiverem concluída.
 3.  **CI/CD Falhou?** O autor do PR deve corrigir o teste ou a implementação antes do merge.
 4.  **Refatoração?** Após alteração no comportamento deve ser avisado o tester responsável para fazer a alteração nos testes.
 5.  **Quebra Massiva (>10 testes)?** Ao alterar algo central:
