@@ -16,7 +16,7 @@
 ### 🚀 DevOps
 * [[Fluxo da Rastreabilidade de Requisitos]]
 * [[Estratégia de Branches]]
-* [[Automação de CI/CD]]
+* [[Automação de CI]]
 * [[Testes Unitários]]
 * [[Testes de Integração]]
 * [[Infraestrutura e Deploy Automático]]
