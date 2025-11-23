@@ -1,4 +1,4 @@
-# Automação do Ciclo de Desenvolvimento (CI/CD)
+# Automação do Ciclo de Desenvolvimento (CI)
 
 O Projeto **Gaia** utiliza **GitHub Actions** para automatizar o ciclo de desenvolvimento, garantindo que o código enviado para o repositório esteja funcional, padronizado e pronto para entrega contínua (**Continuous Delivery**).  
 
